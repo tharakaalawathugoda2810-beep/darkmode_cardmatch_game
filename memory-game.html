@@ -15,6 +15,53 @@
             --success-color: #4caf50;
         }
 
+        [data-theme="dark"] {
+            --primary-color: #90caf9;
+            --background-color: #121212;
+            --card-back: #263238;
+            --card-front: #1e1e1e;
+            --text-color: #e0e0e0;
+            --success-color: #66bb6a;
+        }
+
+        [data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        [data-theme="dark"] .controls,
+        [data-theme="dark"] .scores-list,
+        [data-theme="dark"] .grid-selector,
+        [data-theme="dark"] .modal-content {
+            background: #1a1a1a;
+            color: var(--text-color);
+        }
+
+        [data-theme="dark"] button {
+            background: var(--primary-color);
+            color: #121212;
+        }
+
+        [data-theme="dark"] .card-back {
+            background: #37474f;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .modal {
+            background: rgba(0, 0, 0, 0.75);
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+        }
+
+        [data-theme="dark"] .modal-content button {
+            background: #90caf9;
+            color: #121212;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -240,6 +287,7 @@
         <div class="grid-selector">
             <button class="grid-btn active" data-size="4">4x4 Grid</button>
             <button class="grid-btn" data-size="6">6x6 Grid</button>
+            <button class="theme-toggle">Dark mode</button>
         </div>
 
         <!-- Game grid -->
@@ -288,6 +336,22 @@
             gridButtons: document.querySelectorAll('.grid-btn'),
             scoresList: document.querySelector('.scores-list')
         };
+
+        const themeToggle = document.querySelector('.theme-toggle');
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+            localStorage.setItem('memoryGameTheme', theme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('memoryGameTheme') || 'light';
+        setTheme(savedTheme);
 
         // Card symbols (emojis) for both grid sizes
         const symbols = {
